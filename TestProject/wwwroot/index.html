@@ -1,0 +1,98 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>File and Directory Browsing Single Page App</title>
+    <script type="module" src="/js/app.js"></script>
+    <style>
+        #resultTable tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        #resultTable tr:nth-child(odd) {
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <div style="display:flex;gap:64px;align-items:flex-start">
+        <div>
+            <input type="search" id="searchInput" placeholder="Search files and directories..." autocomplete="off" style="width:250px;margin-top:8px;" />
+            <button type="button" id="searchButton">Search</button><br/>
+            <div style="margin-top:8px;">
+                <span>Current directory:</span>
+                <span id="current_directory"></span>
+            </div>
+            
+            <table style="margin-top:8px;display:none;" id="resultTable">
+                <thead>
+                    <tr>
+                        <th style="text-align:left;min-width:200px;">Name</th>
+                        <th style="min-width:100px;">Size</th>
+                        <th style="min-width:100px;">Modified</th>
+                        <th style="min-width:100px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="resultTbody">
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="4">
+                            <button id="prev_button" type="button" style="margin-top:16px;">< Prev</button>
+                            <span id="current_page_info" style="margin-left:16px;margin-right:16px;"></span>
+                            <button id="next_button" type="button">Next ></button>
+                            <label id="max_results" style="margin-left:16px;"></label>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+            <div id="noResults" style="margin-top: 16px;display: none;">
+                <label style="color:red;">The current directory contains no files or directories matching the search pattern</label>
+            </div>
+        </div>
+        <div>
+            <table>
+                <tbody>
+                    <tr>
+                        <td>Current search pattern:</td>
+                        <td>
+                            <span id="current_search_pattern"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td># directories:</td>
+                        <td id="directories"></td>
+                    </tr>
+                    <tr>
+                        <td># files:</td>
+                        <td id="files"></td>
+                    </tr>
+                    <tr>
+                        <td>Total file size:</td>
+                        <td id="total_file_size"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div style="margin-top:16px;">
+                <label>The search allows the following wildcards:</label><br />
+                <label style="margin-left:16px;"><b>*</b>: Zero or more characters (ex - *.txt will return all names ending in .txt)</label><br />
+                <label style="margin-left:16px;"><b>?</b>: Exactly one character, or zero at the end of the pattern (ex - file?.log will return file1.log, fileA.log, but not file10.log)</label>
+            </div>
+        </div>
+    </div>
+    <hr />
+    <div style="margin-bottom:16px;">
+        <h4 style="display:inline;">Upload File</h4>
+        <label> - upload a file to the current directory</label><br />
+        <input type="file" id="file_input" style="margin-top:16px;" /><br />
+        <button type="button" id="upload_button" style="margin-top:16px;">Upload File</button>
+    </div>
+    <hr />
+    <div>
+        <h4 style="display:inline;">Create Directory</h4>
+        <label>- create a sub-directory in the current directory</label><br />
+        <input type="text" id="directory_name" style="margin-top:16px;" maxlength="100"/><br />
+        <button type="button" id="create_directory_button" style="margin-top:16px;">Create Directory</button>
+    </div>
+</body>
+</html>
